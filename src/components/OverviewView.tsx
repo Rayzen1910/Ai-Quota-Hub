@@ -4,13 +4,16 @@ import {
   ArrowUpDown,
   Check,
   Copy,
+  ExternalLink,
   KeyRound,
   PieChart,
   PiggyBank,
   Plus,
+  Radar,
   RefreshCw,
 } from 'lucide-react';
 import type { OverviewProviderCard, OverviewResponse, ProviderPublic } from '../types/quota';
+import { pollAllProviders } from '../lib/api';
 import {
   formatCompactNumber,
   formatLatencyMs,
@@ -21,6 +24,30 @@ import {
 } from '../lib/format';
 import { StatusLabel } from './StatusLabel';
 import { TrendChart } from './TrendChart';
+
+const PROVIDER_CONSOLE_URLS: Record<string, string> = {
+  openrouter: 'https://openrouter.ai/settings/keys',
+  groq: 'https://console.groq.com/settings/limits',
+  'google-ai-studio': 'https://aistudio.google.com/app/apikey',
+  'nvidia-nim': 'https://build.nvidia.com/explore/discover',
+  '100milionseek': 'https://100milionseek.com',
+  coarena: 'https://coarena.ai',
+  freeai: 'https://freeai.com',
+};
+
+function getSafeConsoleUrl(provider: OverviewProviderCard): string | null {
+  const candidate = provider.status_url?.trim() || PROVIDER_CONSOLE_URLS[provider.slug] || '';
+  if (!candidate) return null;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 interface OverviewViewProps {
   data: OverviewResponse | null;
@@ -46,6 +73,8 @@ export function OverviewView({
   testingId,
 }: OverviewViewProps) {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [checkingAll, setCheckingAll] = useState(false);
+  const [checkSummary, setCheckSummary] = useState<{ ok: boolean; message: string } | null>(null);
 
   const handleCopy = (slug: string) => {
     const url = getProxyBaseUrl(slug);
@@ -56,6 +85,29 @@ export function OverviewView({
     window.setTimeout(() => {
       setCopiedSlug((prev) => (prev === slug ? null : prev));
     }, 1400);
+  };
+
+  const handleCheckAllLimits = async () => {
+    setCheckingAll(true);
+    setCheckSummary(null);
+    try {
+      const result = await pollAllProviders();
+      setCheckSummary({
+        ok: result.succeeded > 0 || result.polled_count === 0,
+        message:
+          result.polled_count === 0
+            ? 'No enabled api_poll providers with keys to poll'
+            : `Checked ${result.polled_count} limit endpoint(s) · ${result.succeeded} succeeded`,
+      });
+      onRefresh();
+    } catch (err) {
+      setCheckSummary({
+        ok: false,
+        message: err instanceof Error ? err.message : 'Failed to check provider limits',
+      });
+    } finally {
+      setCheckingAll(false);
+    }
   };
 
   const kpis = data?.kpis;
@@ -90,6 +142,21 @@ export function OverviewView({
 
           <button
             type="button"
+            onClick={() => void handleCheckAllLimits()}
+            disabled={checkingAll}
+            className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md bg-surface-elevated text-on-surface border border-border hover:border-border-strong disabled:opacity-60 transition-colors duration-100 whitespace-nowrap"
+          >
+            <Radar
+              className={`w-3.5 h-3.5 text-emerald ${checkingAll ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="text-xs font-medium">
+              {checkingAll ? 'Checking…' : 'Check All Limits'}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={onRefresh}
             disabled={loading}
             className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md bg-surface-elevated text-on-surface border border-border hover:border-border-strong disabled:opacity-60 transition-colors duration-100 whitespace-nowrap"
@@ -111,6 +178,27 @@ export function OverviewView({
           </button>
         </div>
       </header>
+
+      {/* Inline status summary after Check All Limits */}
+      {checkSummary && (
+        <div
+          role="status"
+          className={`px-4 py-2.5 rounded-lg border flex items-center justify-between gap-3 text-xs ${
+            checkSummary.ok
+              ? 'bg-emerald-subtle border-emerald/30 text-on-emerald-subtle'
+              : 'bg-amber-subtle border-amber/30 text-on-amber-subtle'
+          }`}
+        >
+          <span>{checkSummary.message}</span>
+          <button
+            type="button"
+            onClick={() => setCheckSummary(null)}
+            className="text-[11px] font-medium opacity-80 hover:opacity-100 whitespace-nowrap"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Subtle notice if ENCRYPTION_KEY is not set */}
       {data && !data.encryption_key_configured && (
@@ -242,6 +330,7 @@ export function OverviewView({
               const noKey = !provider.has_api_key;
               const isCooldown = provider.cooldown_remaining_sec > 0;
               const pctUsed = provider.quota_percent_used;
+              const consoleUrl = getSafeConsoleUrl(provider);
 
               const barColor =
                 pctUsed === null
@@ -359,7 +448,7 @@ export function OverviewView({
                     </div>
                   </div>
 
-                  <footer className="flex items-center justify-between pt-3 border-t border-border">
+                  <footer className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border">
                     <span className="font-mono text-xs text-on-surface-muted tabular-nums">
                       {provider.has_api_key && provider.api_key_hint
                         ? `••••${provider.api_key_hint}`
@@ -367,16 +456,44 @@ export function OverviewView({
                     </span>
 
                     {noKey ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenEditModal(provider)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-surface-elevated text-on-surface border border-border hover:border-border-strong transition-colors duration-100 whitespace-nowrap"
-                      >
-                        <KeyRound className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
-                        <span className="text-xs font-medium">Add Key</span>
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        {consoleUrl && (
+                          <a
+                            href={consoleUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${provider.name} console`}
+                            title="Open Console"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-100 whitespace-nowrap"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span className="text-xs font-medium">Open Console</span>
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onOpenEditModal(provider)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-surface-elevated text-on-surface border border-border hover:border-border-strong transition-colors duration-100 whitespace-nowrap"
+                        >
+                          <KeyRound className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
+                          <span className="text-xs font-medium">Add Key</span>
+                        </button>
+                      </div>
                     ) : (
                       <div className="flex items-center gap-1.5">
+                        {consoleUrl && (
+                          <a
+                            href={consoleUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${provider.name} console`}
+                            title="Open Console"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-100 whitespace-nowrap"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span className="text-xs font-medium">Open Console</span>
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleCopy(provider.slug)}

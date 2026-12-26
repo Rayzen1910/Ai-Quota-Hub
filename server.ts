@@ -6,19 +6,22 @@ import { NODE_ENV, PORT, ENCRYPTION_KEY_CONFIGURED } from './server/env.ts';
 import {
   db,
   deleteProviderStmt,
+  getLatestSnapshotByProviderStmt,
   getProviderByIdStmt,
   getProviderBySlugStmt,
   insertProviderStmt,
   listProvidersStmt,
   toProviderPublic,
+  toQuotaSnapshotPublic,
   toRequestLogEntry,
   toggleProviderStmt,
   updateProviderStmt,
+  type ProviderRow,
   type RequestLogRow,
 } from './server/db.ts';
 import { decryptApiKey, encryptApiKey, getKeyHint } from './server/crypto.ts';
 import { getCooldownRemainingSec, getRunningCount, clearCooldown } from './server/failover.ts';
-import { pollProviderQuota } from './server/quota-parsers.ts';
+import { captureHeaderQuotaSnapshot, pollProviderQuota } from './server/quota-parsers.ts';
 import { handleAutoFailoverProxy, handleSingleProviderProxy } from './server/proxy-core.ts';
 import { buildOverview } from './server/analytics.ts';
 import {
@@ -29,13 +32,19 @@ import {
   testDraftSchema,
   toggleSchema,
 } from './server/validators.ts';
-import type { LogsResponse, TestConnectionResult } from './src/types/quota.ts';
+import type { LogsResponse, QuotaSnapshotPublic, TestConnectionResult } from './src/types/quota.ts';
+
+type TestConnectionWithQuotaResult = TestConnectionResult & {
+  quota_captured?: boolean;
+  quota_snapshot?: QuotaSnapshotPublic | null;
+};
 
 async function testUpstreamModels(
   baseUrl: string,
   apiKey: string,
   timeoutSec: number,
-): Promise<TestConnectionResult> {
+  provider?: ProviderRow,
+): Promise<TestConnectionWithQuotaResult> {
   const normalizedBase = baseUrl.replace(/\/+$/, '');
   const modelsUrl = `${normalizedBase}/models`;
   const urlCheck = isSafeUpstreamUrl(modelsUrl);
@@ -65,6 +74,21 @@ async function testUpstreamModels(
     });
     const latencyMs = Math.max(1, Date.now() - startedAt);
 
+    let quotaCaptured = false;
+    let quotaSnapshot: QuotaSnapshotPublic | null = null;
+    if (provider && provider.monitor_mode === 'header_track') {
+      quotaCaptured = captureHeaderQuotaSnapshot(provider, response.headers);
+      if (quotaCaptured) {
+        const latest = getLatestSnapshotByProviderStmt.get(provider.id);
+        quotaSnapshot = latest ? toQuotaSnapshotPublic(latest) : null;
+      }
+    }
+
+    const quotaMeta =
+      provider && provider.monitor_mode === 'header_track'
+        ? { quota_captured: quotaCaptured, quota_snapshot: quotaSnapshot }
+        : {};
+
     if (!response.ok) {
       return {
         ok: false,
@@ -72,7 +96,10 @@ async function testUpstreamModels(
         status_code: response.status,
         latency_ms: latencyMs,
         model_count: null,
-        message: `${response.status} ${response.statusText || 'Error'}`,
+        message: quotaCaptured
+          ? `${response.status} ${response.statusText || 'Error'} · quota updated`
+          : `${response.status} ${response.statusText || 'Error'}`,
+        ...quotaMeta,
       };
     }
 
@@ -92,16 +119,19 @@ async function testUpstreamModels(
       modelCount = null;
     }
 
+    const baseMessage =
+      modelCount !== null
+        ? `${response.status} OK · ${latencyMs}ms · ${modelCount} models`
+        : `${response.status} OK · ${latencyMs}ms`;
+
     return {
       ok: true,
       status: response.status,
       status_code: response.status,
       latency_ms: latencyMs,
       model_count: modelCount,
-      message:
-        modelCount !== null
-          ? `${response.status} OK · ${latencyMs}ms · ${modelCount} models`
-          : `${response.status} OK · ${latencyMs}ms`,
+      message: quotaCaptured ? `${baseMessage} · quota updated` : baseMessage,
+      ...quotaMeta,
     };
   } catch (err) {
     const latencyMs = Math.max(1, Date.now() - startedAt);
@@ -526,7 +556,12 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const result = await testUpstreamModels(provider.base_url, apiKey, Math.min(10, provider.timeout_sec));
+    const result = await testUpstreamModels(
+      provider.base_url,
+      apiKey,
+      Math.min(10, provider.timeout_sec),
+      provider,
+    );
     res.json(result);
   });
 

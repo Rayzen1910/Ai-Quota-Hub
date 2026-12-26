@@ -64,7 +64,7 @@ export function Sidebar({
                 AI Quota Hub
               </span>
               <span className="font-mono text-[11px] text-on-surface-muted tabular-nums whitespace-nowrap">
-                Local Proxy
+                Limit Monitor
               </span>
             </div>
           </div>
@@ -109,40 +109,32 @@ export function Sidebar({
           </nav>
         </div>
 
-        {/* Bottom Pinned Auto-Failover Utility Box */}
-        <div className="bg-surface-elevated border border-border rounded-md p-3 flex flex-col gap-2">
+        {/* Bottom Secondary Note (Optional Proxy) */}
+        <div
+          className="pt-3 border-t border-border/70 flex flex-col gap-1 px-1"
+          title={`Optional local proxy · ${activeFailoverCount} ready ${activeFailoverCount === 1 ? 'route' : 'routes'}`}
+        >
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span
-                className={`inline-block w-2 h-2 rounded-full shrink-0 ${
-                  activeFailoverCount > 0 ? 'bg-emerald' : 'bg-on-surface-muted'
-                }`}
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-semibold text-on-surface-muted whitespace-nowrap">
-                Auto-Failover
-              </span>
-            </div>
+            <span className="text-[11px] font-medium text-on-surface-muted/80 whitespace-nowrap">
+              Optional proxy
+            </span>
             <button
               type="button"
               onClick={handleCopyAuto}
-              aria-label="Copy auto-failover endpoint URL"
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors duration-100 whitespace-nowrap shrink-0"
+              aria-label="Copy optional proxy endpoint URL"
+              className="inline-flex items-center gap-1 text-[10px] text-on-surface-muted/80 hover:text-on-surface transition-colors duration-100 whitespace-nowrap shrink-0"
             >
               {copied ? (
                 <Check className="w-3 h-3 text-emerald" aria-hidden="true" />
               ) : (
                 <Copy className="w-3 h-3" aria-hidden="true" />
               )}
-              <span className="text-[11px] font-medium">{copied ? 'Copied' : 'Copy'}</span>
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
-          <code className="font-mono text-[11px] text-on-surface break-all tabular-nums">
+          <code className="font-mono text-[10px] text-on-surface-muted/70 truncate tabular-nums">
             /proxy/auto/v1
           </code>
-          <span className="text-[11px] text-on-surface-muted tabular-nums">
-            {activeFailoverCount} ready {activeFailoverCount === 1 ? 'route' : 'routes'}
-          </span>
         </div>
       </aside>
 
