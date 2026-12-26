@@ -203,7 +203,7 @@ export function OverviewView({
             <p className="font-mono text-[26px] leading-8 font-bold tracking-tight text-on-surface tabular-nums">
               {kpis ? formatUsd(kpis.saved_usd) : '—'}
             </p>
-            <p className="font-mono text-xs text-on-surface-muted">vs reference rate</p>
+            <p className="font-mono text-xs text-on-surface-muted">all-time vs reference rate</p>
           </div>
         </article>
       </section>
