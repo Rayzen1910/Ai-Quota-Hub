@@ -83,44 +83,42 @@ db.exec(`
     manual_limit_tokens INTEGER,
     manual_limit_rpd INTEGER,
     manual_limit_rpm INTEGER,
-    max_concurrent INTEGER DEFAULT 5,
-    timeout_sec INTEGER DEFAULT 120,
-    priority INTEGER DEFAULT 100,
-    ref_input_cost_per_m REAL DEFAULT 0.15,
-    ref_output_cost_per_m REAL DEFAULT 0.60,
-    is_enabled INTEGER DEFAULT 1,
+    max_concurrent INTEGER NOT NULL DEFAULT 5,
+    timeout_sec INTEGER NOT NULL DEFAULT 120,
+    priority INTEGER NOT NULL DEFAULT 100,
+    ref_input_cost_per_m REAL NOT NULL DEFAULT 0.15,
+    ref_output_cost_per_m REAL NOT NULL DEFAULT 0.60,
+    is_enabled INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   );
 
   CREATE TABLE IF NOT EXISTS quota_snapshots (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    provider_id INTEGER NOT NULL,
+    provider_id INTEGER NOT NULL REFERENCES providers(id) ON DELETE CASCADE,
     source TEXT NOT NULL CHECK(source IN ('api_poll', 'header_track', 'manual_baseline')),
     quota_limit INTEGER,
     quota_used INTEGER,
     quota_remaining INTEGER,
     reset_at TEXT,
     raw_json TEXT,
-    recorded_at TEXT NOT NULL,
-    FOREIGN KEY (provider_id) REFERENCES providers(id) ON DELETE CASCADE
+    recorded_at TEXT NOT NULL
   );
 
   CREATE TABLE IF NOT EXISTS request_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    provider_id INTEGER NOT NULL,
+    provider_id INTEGER NOT NULL REFERENCES providers(id) ON DELETE CASCADE,
     model TEXT,
     endpoint TEXT,
     status_code INTEGER NOT NULL,
-    is_stream INTEGER DEFAULT 0,
-    prompt_tokens INTEGER DEFAULT 0,
-    completion_tokens INTEGER DEFAULT 0,
+    is_stream INTEGER NOT NULL DEFAULT 0,
+    prompt_tokens INTEGER NOT NULL DEFAULT 0,
+    completion_tokens INTEGER NOT NULL DEFAULT 0,
     ttft_ms INTEGER,
     duration_ms INTEGER,
     tok_per_sec REAL,
     error_code TEXT,
-    created_at TEXT NOT NULL,
-    FOREIGN KEY (provider_id) REFERENCES providers(id) ON DELETE CASCADE
+    created_at TEXT NOT NULL
   );
 
   CREATE INDEX IF NOT EXISTS idx_logs_provider_created

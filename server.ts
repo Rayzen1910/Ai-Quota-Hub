@@ -24,6 +24,7 @@ import { buildOverview } from './server/analytics.ts';
 import {
   formatZodError,
   isSafeUpstreamUrl,
+  providerPatchSchema,
   providerPayloadSchema,
   testDraftSchema,
   toggleSchema,
@@ -41,6 +42,7 @@ async function testUpstreamModels(
   if (!urlCheck.ok) {
     return {
       ok: false,
+      status: null,
       status_code: null,
       latency_ms: 0,
       model_count: null,
@@ -66,6 +68,7 @@ async function testUpstreamModels(
     if (!response.ok) {
       return {
         ok: false,
+        status: response.status,
         status_code: response.status,
         latency_ms: latencyMs,
         model_count: null,
@@ -91,6 +94,7 @@ async function testUpstreamModels(
 
     return {
       ok: true,
+      status: response.status,
       status_code: response.status,
       latency_ms: latencyMs,
       model_count: modelCount,
@@ -109,6 +113,7 @@ async function testUpstreamModels(
           : 'Network error';
     return {
       ok: false,
+      status: null,
       status_code: null,
       latency_ms: latencyMs,
       model_count: null,
@@ -184,13 +189,13 @@ async function startServer(): Promise<void> {
       base_url: data.base_url.replace(/\/+$/, ''),
       api_key_enc: apiKeyEnc,
       api_key_hint: apiKeyHint,
-      default_model: data.default_model,
+      default_model: data.default_model ?? null,
       monitor_mode: data.monitor_mode,
-      quota_config_json: data.quota_config_json,
-      status_url: data.status_url,
-      manual_limit_tokens: data.manual_limit_tokens,
-      manual_limit_rpd: data.manual_limit_rpd,
-      manual_limit_rpm: data.manual_limit_rpm,
+      quota_config_json: data.quota_config_json ?? null,
+      status_url: data.status_url ?? null,
+      manual_limit_tokens: data.manual_limit_tokens ?? null,
+      manual_limit_rpd: data.manual_limit_rpd ?? null,
+      manual_limit_rpm: data.manual_limit_rpm ?? null,
       max_concurrent: data.max_concurrent,
       timeout_sec: data.timeout_sec,
       priority: data.priority,
@@ -258,6 +263,114 @@ async function startServer(): Promise<void> {
     });
   });
 
+  app.get('/api/providers/:id', (req: Request, res: Response) => {
+    const id = parseProviderId(req.params.id);
+    if (id === null) {
+      res.status(400).json({ message: 'Invalid provider id' });
+      return;
+    }
+
+    const row = getProviderByIdStmt.get(id);
+    if (!row) {
+      res.status(404).json({ message: 'Provider not found' });
+      return;
+    }
+
+    res.json({
+      provider: toProviderPublic(row, {
+        running_now: getRunningCount(id),
+        cooldown_remaining_sec: getCooldownRemainingSec(id),
+      }),
+    });
+  });
+
+  app.patch('/api/providers/:id', (req: Request, res: Response) => {
+    const id = parseProviderId(req.params.id);
+    if (id === null) {
+      res.status(400).json({ message: 'Invalid provider id' });
+      return;
+    }
+
+    const existing = getProviderByIdStmt.get(id);
+    if (!existing) {
+      res.status(404).json({ message: 'Provider not found' });
+      return;
+    }
+
+    const parsed = providerPatchSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json(formatZodError(parsed.error));
+      return;
+    }
+
+    const data = parsed.data;
+    const nextSlug = data.slug ?? existing.slug;
+    if (nextSlug !== existing.slug) {
+      const conflict = getProviderBySlugStmt.get(nextSlug);
+      if (conflict && conflict.id !== id) {
+        res.status(409).json({
+          message: `Slug "${nextSlug}" is already in use`,
+          fieldErrors: { slug: 'Slug must be unique' },
+        });
+        return;
+      }
+    }
+
+    const apiKeyEnc =
+      typeof data.api_key === 'string' && data.api_key.length > 0
+        ? encryptApiKey(data.api_key)
+        : existing.api_key_enc;
+    const apiKeyHint =
+      typeof data.api_key === 'string' && data.api_key.length > 0
+        ? getKeyHint(data.api_key)
+        : existing.api_key_hint;
+    const nextEnabled = data.is_enabled !== undefined ? (data.is_enabled ? 1 : 0) : existing.is_enabled;
+
+    updateProviderStmt.run({
+      id,
+      slug: nextSlug,
+      name: data.name ?? existing.name,
+      base_url: (data.base_url ?? existing.base_url).replace(/\/+$/, ''),
+      api_key_enc: apiKeyEnc,
+      api_key_hint: apiKeyHint,
+      default_model: data.default_model !== undefined ? data.default_model : existing.default_model,
+      monitor_mode: data.monitor_mode ?? existing.monitor_mode,
+      quota_config_json:
+        data.quota_config_json !== undefined ? data.quota_config_json : existing.quota_config_json,
+      status_url: data.status_url !== undefined ? data.status_url : existing.status_url,
+      manual_limit_tokens:
+        data.manual_limit_tokens !== undefined ? data.manual_limit_tokens : existing.manual_limit_tokens,
+      manual_limit_rpd:
+        data.manual_limit_rpd !== undefined ? data.manual_limit_rpd : existing.manual_limit_rpd,
+      manual_limit_rpm:
+        data.manual_limit_rpm !== undefined ? data.manual_limit_rpm : existing.manual_limit_rpm,
+      max_concurrent: data.max_concurrent ?? existing.max_concurrent,
+      timeout_sec: data.timeout_sec ?? existing.timeout_sec,
+      priority: data.priority ?? existing.priority,
+      ref_input_cost_per_m: data.ref_input_cost_per_m ?? existing.ref_input_cost_per_m,
+      ref_output_cost_per_m: data.ref_output_cost_per_m ?? existing.ref_output_cost_per_m,
+      is_enabled: nextEnabled,
+      updated_at: new Date().toISOString(),
+    });
+
+    if (nextEnabled === 0) {
+      clearCooldown(id);
+    }
+
+    const updated = getProviderByIdStmt.get(id);
+    if (!updated) {
+      res.status(500).json({ message: 'Failed to load updated provider' });
+      return;
+    }
+
+    res.json({
+      provider: toProviderPublic(updated, {
+        running_now: getRunningCount(id),
+        cooldown_remaining_sec: getCooldownRemainingSec(id),
+      }),
+    });
+  });
+
   app.put('/api/providers/:id', (req: Request, res: Response) => {
     const id = parseProviderId(req.params.id);
     if (id === null) {
@@ -298,13 +411,13 @@ async function startServer(): Promise<void> {
       base_url: data.base_url.replace(/\/+$/, ''),
       api_key_enc: apiKeyEnc,
       api_key_hint: apiKeyHint,
-      default_model: data.default_model,
+      default_model: data.default_model ?? null,
       monitor_mode: data.monitor_mode,
-      quota_config_json: data.quota_config_json,
-      status_url: data.status_url,
-      manual_limit_tokens: data.manual_limit_tokens,
-      manual_limit_rpd: data.manual_limit_rpd,
-      manual_limit_rpm: data.manual_limit_rpm,
+      quota_config_json: data.quota_config_json ?? null,
+      status_url: data.status_url ?? null,
+      manual_limit_tokens: data.manual_limit_tokens ?? null,
+      manual_limit_rpd: data.manual_limit_rpd ?? null,
+      manual_limit_rpm: data.manual_limit_rpm ?? null,
       max_concurrent: data.max_concurrent,
       timeout_sec: data.timeout_sec,
       priority: data.priority,
@@ -403,6 +516,7 @@ async function startServer(): Promise<void> {
     if (!apiKey) {
       const result: TestConnectionResult = {
         ok: false,
+        status: 401,
         status_code: 401,
         latency_ms: 0,
         model_count: null,
@@ -412,7 +526,7 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const result = await testUpstreamModels(provider.base_url, apiKey, Math.min(20, provider.timeout_sec));
+    const result = await testUpstreamModels(provider.base_url, apiKey, Math.min(10, provider.timeout_sec));
     res.json(result);
   });
 
@@ -429,17 +543,37 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    if (provider.monitor_mode !== 'api_poll') {
+      res.status(400).json({
+        ok: false,
+        provider_id: provider.id,
+        slug: provider.slug,
+        snapshot: null,
+        message: 'Provider is not configured for api_poll mode',
+      });
+      return;
+    }
+
     const result = await pollProviderQuota(provider);
     res.json(result);
   });
 
-  // Paginated request logs with parameterized filters
+  // Paginated request logs with parameterized filters (supports both page and offset)
   app.get('/api/logs', (req: Request, res: Response) => {
-    const pageRaw = Number.parseInt(String(req.query.page ?? '1'), 10);
     const limitRaw = Number.parseInt(String(req.query.limit ?? '50'), 10);
-    const page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
     const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(100, limitRaw) : 50;
-    const offset = (page - 1) * limit;
+
+    let page = 1;
+    let offset = 0;
+    if (req.query.offset !== undefined) {
+      const offsetRaw = Number.parseInt(String(req.query.offset), 10);
+      offset = Number.isFinite(offsetRaw) && offsetRaw >= 0 ? offsetRaw : 0;
+      page = Math.floor(offset / limit) + 1;
+    } else {
+      const pageRaw = Number.parseInt(String(req.query.page ?? '1'), 10);
+      page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
+      offset = (page - 1) * limit;
+    }
 
     const conditions: string[] = [];
     const params: Array<string | number> = [];

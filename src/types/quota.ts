@@ -140,6 +140,7 @@ export interface LogsResponse {
 
 export interface TestConnectionResult {
   ok: boolean;
+  status?: number | null;
   status_code: number | null;
   latency_ms: number;
   model_count: number | null;

@@ -81,11 +81,33 @@ export function ProvidersView({
     }, 1400);
   };
 
+  const [showFullConfig, setShowFullConfig] = useState(false);
+
   const apiPollCount = providers.filter(
     (p) => p.monitor_mode === 'api_poll' && p.is_enabled && p.has_api_key,
   ).length;
 
-  const autoSnippet = `"baseURL": "${getProxyBaseUrl('auto')}"`;
+  const autoBaseUrl = getProxyBaseUrl('auto');
+  const autoSnippet = `"baseURL": "${autoBaseUrl}"`;
+  const fullOpenCodeConfig = JSON.stringify(
+    {
+      provider: {
+        'ai-quota-hub': {
+          npm: '@ai-sdk/openai-compatible',
+          name: 'AI Quota Hub (Auto-Failover)',
+          options: {
+            baseURL: autoBaseUrl,
+            apiKey: 'local-proxy',
+          },
+          models: {
+            'deepseek-v4.1-flash-free': { name: 'DeepSeek v4.1 Flash Free' },
+          },
+        },
+      },
+    },
+    null,
+    2,
+  );
 
   const filterButtons: Array<{ id: FilterMode; label: string; mono?: boolean }> = [
     { id: 'all', label: `All (${providers.length})` },
@@ -425,38 +447,73 @@ export function ProvidersView({
       {/* OpenCode Config Snippet Helper Strip */}
       <section
         aria-label="OpenCode Configuration Hint"
-        className="bg-surface-card border border-border rounded-lg p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+        className="bg-surface-card border border-border rounded-lg p-4 flex flex-col gap-3"
       >
-        <div className="flex flex-col gap-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <Code2 className="w-4 h-4 text-emerald shrink-0" aria-hidden="true" />
-            <h2 className="text-sm font-semibold text-on-surface">OpenCode Gateway Config</h2>
-            <span className="font-mono text-xs text-on-surface-muted">opencode.json</span>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Code2 className="w-4 h-4 text-emerald shrink-0" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-on-surface">OpenCode Gateway Config</h2>
+              <span className="font-mono text-xs text-on-surface-muted">opencode.json</span>
+            </div>
+            <p className="text-xs text-on-surface-muted">
+              Point your local OpenCode provider baseURL to the unified auto-failover endpoint for
+              automatic priority routing.
+            </p>
           </div>
-          <p className="text-xs text-on-surface-muted">
-            Point your local OpenCode provider baseURL to the unified auto-failover endpoint for
-            automatic priority routing.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-md bg-surface-elevated border border-border overflow-x-auto">
+              <code className="font-mono text-xs text-on-surface whitespace-nowrap">{autoSnippet}</code>
+              <button
+                type="button"
+                onClick={() => handleCopyText('opencode-snippet', autoSnippet)}
+                aria-label="Copy OpenCode baseURL config snippet"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-xs bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors shrink-0 whitespace-nowrap"
+              >
+                {copiedId === 'opencode-snippet' ? (
+                  <Check className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span className="text-[11px] font-medium">
+                  {copiedId === 'opencode-snippet' ? 'Copied' : 'Copy'}
+                </span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowFullConfig((prev) => !prev)}
+              className="px-3 py-2 rounded-md bg-surface-elevated border border-border text-xs font-medium text-on-surface hover:border-border-strong transition-colors whitespace-nowrap"
+            >
+              {showFullConfig ? 'Hide JSON' : 'Full JSON'}
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-md bg-surface-elevated border border-border shrink-0 overflow-x-auto">
-          <code className="font-mono text-xs text-on-surface whitespace-nowrap">{autoSnippet}</code>
-          <button
-            type="button"
-            onClick={() => handleCopyText('opencode-snippet', autoSnippet)}
-            aria-label="Copy OpenCode baseURL config snippet"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-xs bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors shrink-0 whitespace-nowrap"
-          >
-            {copiedId === 'opencode-snippet' ? (
-              <Check className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
-            ) : (
-              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-            <span className="text-[11px] font-medium">
-              {copiedId === 'opencode-snippet' ? 'Copied' : 'Copy'}
-            </span>
-          </button>
-        </div>
+        {showFullConfig && (
+          <div className="relative rounded-md bg-surface border border-border p-3 overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => handleCopyText('opencode-full', fullOpenCodeConfig)}
+              aria-label="Copy full opencode.json example"
+              className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-xs bg-surface-elevated border border-border text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors"
+            >
+              {copiedId === 'opencode-full' ? (
+                <Check className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span className="text-[11px] font-medium">
+                {copiedId === 'opencode-full' ? 'Copied' : 'Copy JSON'}
+              </span>
+            </button>
+            <pre className="font-mono text-xs text-on-surface leading-relaxed pr-20">
+              {fullOpenCodeConfig}
+            </pre>
+          </div>
+        )}
       </section>
     </div>
   );

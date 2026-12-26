@@ -145,19 +145,21 @@ export const providerPayloadSchema = z.object({
   base_url: safeUrlSchema,
   api_key: z
     .union([z.string(), z.null(), z.undefined()])
+    .optional()
     .transform((val) => (typeof val === 'string' ? val.trim() : '')),
   default_model: z
     .union([z.string(), z.null(), z.undefined()])
+    .optional()
     .transform((val) => {
       const trimmed = typeof val === 'string' ? val.trim() : '';
       return trimmed.length > 0 ? trimmed : null;
     }),
   monitor_mode: monitorModeSchema,
-  quota_config_json: optionalJsonStringSchema,
-  status_url: optionalSafeUrlSchema,
-  manual_limit_tokens: optionalIntSchema(0, 100_000_000_000),
-  manual_limit_rpd: optionalIntSchema(0, 10_000_000),
-  manual_limit_rpm: optionalIntSchema(0, 1_000_000),
+  quota_config_json: optionalJsonStringSchema.optional(),
+  status_url: optionalSafeUrlSchema.optional(),
+  manual_limit_tokens: optionalIntSchema(0, 100_000_000_000).optional(),
+  manual_limit_rpd: optionalIntSchema(0, 10_000_000).optional(),
+  manual_limit_rpm: optionalIntSchema(0, 1_000_000).optional(),
   max_concurrent: z.coerce.number().int().min(1, 'Min 1').max(200, 'Max 200').default(5),
   timeout_sec: z.coerce.number().int().min(10, 'Min 10s').max(900, 'Max 900s').default(120),
   priority: z.coerce.number().int().min(1, 'Min 1').max(9999, 'Max 9999').default(100),
@@ -166,11 +168,14 @@ export const providerPayloadSchema = z.object({
   is_enabled: z.boolean().default(true),
 });
 
+export const providerPatchSchema = providerPayloadSchema.partial();
+
 export const testDraftSchema = z.object({
   provider_id: z.coerce.number().int().positive().optional(),
   base_url: safeUrlSchema,
   api_key: z
     .union([z.string(), z.null(), z.undefined()])
+    .optional()
     .transform((val) => (typeof val === 'string' ? val.trim() : '')),
   timeout_sec: z.coerce.number().int().min(5).max(60).default(15),
 });
