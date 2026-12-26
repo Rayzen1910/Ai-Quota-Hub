@@ -675,8 +675,9 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AI Quota Hub running at http://localhost:${PORT}`);
+  const host = process.env.HOST ?? '127.0.0.1';
+  app.listen(PORT, host, () => {
+    console.log(`AI Quota Hub running at http://${host}:${PORT}`);
   });
 }
 

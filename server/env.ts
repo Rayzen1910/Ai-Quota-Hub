@@ -31,7 +31,18 @@ function deriveEncryptionKey(raw: string): Buffer {
 }
 
 // Derive a stable 32-byte key from ENCRYPTION_KEY when configured.
-// Otherwise use an ephemeral in-memory random key for the current process session.
+// In production, require ENCRYPTION_KEY; in non-production, warn and use an ephemeral session key.
+if (!ENCRYPTION_KEY_CONFIGURED) {
+  if (NODE_ENV === 'production') {
+    throw new Error(
+      'ENCRYPTION_KEY is required in production. Set a 32-byte hex/base64 secret in your environment.',
+    );
+  }
+  console.warn(
+    '[env] ENCRYPTION_KEY is not set. Using an ephemeral in-memory key — saved API keys will be undecryptable after server restart.',
+  );
+}
+
 const sessionEncryptionKey: Buffer = ENCRYPTION_KEY_CONFIGURED
   ? deriveEncryptionKey(rawEncryptionKey)
   : crypto.randomBytes(32);

@@ -174,7 +174,7 @@ async function executeUpstreamAttempt(
       controller.abort();
     }
   };
-  req.on('close', onClientClose);
+  res.on('close', onClientClose);
 
   try {
     const forwardHeaders: Record<string, string> = {
@@ -191,10 +191,27 @@ async function executeUpstreamAttempt(
       forwardHeaders['Accept'] = acceptHeader;
     }
 
+    const normalizedEndpoint = endpointLabel.replace(/\/+$/, '');
+    const isChatCompletions =
+      normalizedEndpoint === '/chat/completions' ||
+      normalizedEndpoint.endsWith('/chat/completions');
+    const shouldInjectUsageOption =
+      req.method === 'POST' &&
+      isStream &&
+      isChatCompletions &&
+      reqBody !== undefined &&
+      reqBody !== null &&
+      typeof reqBody === 'object' &&
+      !Array.isArray(reqBody) &&
+      !('stream_options' in reqBody);
+    const outgoingBody = shouldInjectUsageOption
+      ? { ...reqBody, stream_options: { include_usage: true } }
+      : reqBody;
+
     const upstreamRes = await fetch(urlCheck.url.toString(), {
       method: req.method,
       headers: forwardHeaders,
-      body: reqBody !== undefined ? JSON.stringify(reqBody) : undefined,
+      body: outgoingBody !== undefined ? JSON.stringify(outgoingBody) : undefined,
       signal: controller.signal,
     });
 
@@ -410,7 +427,7 @@ async function executeUpstreamAttempt(
 
     return { handled: true, shouldFailover: false, statusCode };
   } finally {
-    req.off('close', onClientClose);
+    res.off('close', onClientClose);
     clearTimeout(timeoutHandle);
     releaseSlot(provider.id);
   }
