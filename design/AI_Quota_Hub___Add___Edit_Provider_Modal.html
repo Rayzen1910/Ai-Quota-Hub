@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quota Hub — Add / Edit Provider Modal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab8b8ac7503148dd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-card': '#111113',
+        'on-surface-card': '#FAFAFA',
+        'surface-elevated': '#18181B',
+        'on-surface-elevated': '#FAFAFA',
+        'on-surface-muted': '#A1A1AA',
+        'border': '#27272A',
+        'border-strong': '#3F3F46',
+        'primary': '#10B981',
+        'on-primary': '#09090B',
+        'emerald': '#10B981',
+        'on-emerald': '#09090B',
+        'emerald-subtle': '#0B241C',
+        'on-emerald-subtle': '#34D399',
+        'amber': '#F59E0B',
+        'on-amber': '#09090B',
+        'amber-subtle': '#261B0A',
+        'on-amber-subtle': '#FBBF24',
+        'rose': '#F43F5E',
+        'on-rose': '#09090B',
+        'rose-subtle': '#280E15',
+        'on-rose-subtle': '#FB7185',
+        'sky': '#38BDF8',
+        'on-sky': '#09090B',
+        'sky-subtle': '#0C212E',
+        'on-sky-subtle': '#38BDF8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'DEFAULT': '10px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'metric-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-emerald-subtle selection:text-on-emerald-subtle">
+
+  <!-- Root Overlay Stage -->
+  <div class="relative min-h-screen flex items-center justify-center p-gutter-lg sm:p-section bg-surface">
+
+    <!-- Dimmed Background Context (Providers Page Silhouette) -->
+    <div aria-hidden="true" class="pointer-events-none select-none fixed inset-0 flex bg-surface opacity-30">
+      <div class="hidden lg:flex w-[220px] shrink-0 border-r border-border bg-surface-card p-gutter-lg flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-6 h-6 rounded-sm bg-surface-elevated border border-border"></div>
+          <div class="h-4 w-28 rounded-xs bg-surface-elevated"></div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="h-8 rounded-sm bg-surface-elevated/50"></div>
+          <div class="h-8 rounded-sm bg-surface-elevated border border-border"></div>
+          <div class="h-8 rounded-sm bg-surface-elevated/50"></div>
+        </div>
+      </div>
+      <div class="flex-1 p-section flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="h-6 w-36 rounded-xs bg-surface-card"></div>
+            <div class="h-4 w-80 rounded-xs bg-surface-card"></div>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <div class="h-9 w-36 rounded-md bg-surface-card border border-border"></div>
+            <div class="h-9 w-32 rounded-md bg-emerald-subtle"></div>
+          </div>
+        </div>
+        <div class="h-96 rounded-lg bg-surface-card border border-border"></div>
+      </div>
+    </div>
+
+    <!-- Dimmed #09090B Backdrop -->
+    <div aria-hidden="true" class="fixed inset-0 bg-surface/80"></div>
+
+    <!-- Modal Container (#111113, max-width 640px, 12px radius, 1px #27272A border) -->
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle" style="max-width: 640px; border-radius: 12px;" class="relative z-10 w-full bg-surface-card border border-border shadow-2xl flex flex-col overflow-hidden">
+      <!-- 1. Modal Header -->
+      <header class="flex items-start justify-between gap-gutter-md px-section py-gutter-xl border-b border-border bg-surface-card">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h1 id="modal-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Edit Provider — 100milionseek</h1>
+          <p id="modal-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Route activates immediately at <code id="live-route-preview" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface">/proxy/100milionseek/v1</code> without restarting.</p>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- 2. Scrollable Form Body -->
+      <form id="provider-form" class="px-section py-gutter-xl flex flex-col gap-section max-h-[70vh] overflow-y-auto">
+
+        <!-- Section A — Identity & Endpoint -->
+        <fieldset class="flex flex-col gap-gutter-lg">
+          <legend class="flex items-center gap-gutter-sm mb-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Section A — Identity &amp; Endpoint</span>
+          </legend>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Name -->
+            <div class="flex flex-col gap-1.5">
+              <label for="provider-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name</label>
+              <input id="provider-name" type="text" value="100milionseek" placeholder="e.g. 100milionseek" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface placeholder:text-on-surface-muted font-body text-body-sm focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+
+            <!-- Slug with live /proxy/ prefix -->
+            <div class="flex flex-col gap-1.5">
+              <label for="provider-slug" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Slug</label>
+              <div class="flex items-center rounded-md bg-surface-elevated border border-border focus-within:border-border-strong overflow-hidden">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-gutter-md py-gutter-sm bg-surface border-r border-border text-on-surface-muted shrink-0">/proxy/</span>
+                <input id="provider-slug" type="text" value="100milionseek" placeholder="100milionseek" class="w-full px-gutter-md py-gutter-sm bg-transparent border-0 text-on-surface placeholder:text-on-surface-muted font-mono text-mono-xs focus:outline-none focus:ring-0">
+              </div>
+            </div>
+
+            <!-- Full-width Base URL -->
+            <div class="sm:col-span-2 flex flex-col gap-1.5">
+              <label for="base-url" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Base URL</label>
+              <input id="base-url" type="url" value="https://api.100milionseek.ai/v1" placeholder="https://..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface placeholder:text-on-surface-muted font-mono text-mono-xs focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+
+            <!-- Full-width API Key with Eye Toggle -->
+            <div class="sm:col-span-2 flex flex-col gap-1.5">
+              <label for="api-key" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">API Key</label>
+              <div class="relative flex items-center">
+                <input id="api-key" type="password" value="sk-100ms-live-98f3a1c0b2e79a1f" placeholder="sk-..." class="w-full pl-gutter-md pr-10 py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface placeholder:text-on-surface-muted font-mono text-mono-xs focus:outline-none focus:border-border-strong focus:ring-0">
+                <button id="toggle-key-btn" type="button" aria-label="Reveal API key" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span id="toggle-key-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted text-pretty">Encrypted locally with AES-256-GCM. Leave blank when editing to keep existing key.</p>
+            </div>
+
+            <!-- Default Model -->
+            <div class="flex flex-col gap-1.5">
+              <label for="default-model" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Default Model</label>
+              <input id="default-model" type="text" value="deepseek-v4.1-flash-free" placeholder="deepseek-v4.1-flash-free" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface placeholder:text-on-surface-muted font-mono text-mono-xs focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+
+            <!-- Status URL (optional) with inline Zod validation example -->
+            <div class="flex flex-col gap-1.5">
+              <label for="status-url" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status URL <span class="text-on-surface-muted">(optional)</span></label>
+              <input id="status-url" type="text" value="api.100milionseek.ai/quota" aria-invalid="true" aria-describedby="status-url-error" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-rose text-on-surface placeholder:text-on-surface-muted font-mono text-mono-xs focus:outline-none focus:border-rose focus:ring-0">
+              <p id="status-url-error" data-design-text-token="label-sm" class="font-label text-label-sm text-on-rose-subtle flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">error</span>
+                <span>Must be a valid https:// URL</span>
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        <hr class="border-border">
+
+        <!-- Section B — Quota Monitoring Mode -->
+        <fieldset class="flex flex-col gap-gutter-lg">
+          <legend class="flex items-center gap-gutter-sm mb-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Section B — Quota Monitoring Mode</span>
+          </legend>
+
+          <!-- 3-option Segmented Radio Cards -->
+          <div role="radiogroup" aria-label="Quota monitoring mode" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <label class="mode-card cursor-pointer rounded-md p-gutter-md bg-surface-elevated border border-border hover:border-border-strong flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+              <input type="radio" name="monitor-mode" value="api_poll" class="sr-only">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface">api_poll</span>
+                <span class="mode-dot w-3.5 h-3.5 rounded-full border border-border-strong flex items-center justify-center"></span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Fetch endpoint</span>
+            </label>
+
+            <label class="mode-card cursor-pointer rounded-md p-gutter-md bg-emerald-subtle/40 border border-emerald flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+              <input type="radio" name="monitor-mode" value="header_track" checked class="sr-only">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-emerald-subtle">header_track</span>
+                <span class="mode-dot w-3.5 h-3.5 rounded-full border border-emerald bg-emerald flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+                </span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Read HTTP headers</span>
+            </label>
+
+            <label class="mode-card cursor-pointer rounded-md p-gutter-md bg-surface-elevated border border-border hover:border-border-strong flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+              <input type="radio" name="monitor-mode" value="usage_local" class="sr-only">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface">usage_local</span>
+                <span class="mode-dot w-3.5 h-3.5 rounded-full border border-border-strong flex items-center justify-center"></span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Count tokens locally</span>
+            </label>
+          </div>
+
+          <!-- Dynamic Monospace Textarea for Quota Config JSON -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="quota-json" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quota Config JSON</label>
+              <span id="json-status-badge" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Valid JSON</span>
+              </span>
+            </div>
+            <textarea id="quota-json" rows="4" spellcheck="false" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs leading-relaxed focus:outline-none focus:border-border-strong focus:ring-0">{
+  &#34;remaining_tokens_header&#34;: &#34;x-ratelimit-remaining-tokens&#34;,
+  &#34;reset_at_header&#34;: &#34;x-ratelimit-reset-tokens&#34;,
+  &#34;reset_schedule&#34;: &#34;UTC 00:00&#34;
+}</textarea>
+          </div>
+
+          <!-- 3-column Manual Ceiling Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="token-limit" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Token Limit</label>
+              <input id="token-limit" type="text" value="200000000" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="rpd-limit" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">RPD Limit</label>
+              <input id="rpd-limit" type="text" value="5000" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="rpm-limit" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">RPM Limit</label>
+              <input id="rpm-limit" type="text" value="60" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+          </div>
+        </fieldset>
+
+        <hr class="border-border">
+
+        <!-- Section C — Runtime & Failover -->
+        <fieldset class="flex flex-col gap-gutter-lg">
+          <legend class="flex items-center gap-gutter-sm mb-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Section C — Runtime &amp; Failover</span>
+          </legend>
+
+          <!-- 3-column Numeric Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="max-concurrent" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Max Concurrent</label>
+              <input id="max-concurrent" type="number" value="5" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="timeout-sec" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Timeout (sec)</label>
+              <input id="timeout-sec" type="number" value="600" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="priority-order" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Priority</label>
+              <input id="priority-order" type="number" value="1" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+            </div>
+          </div>
+
+          <!-- 2-column Reference Pricing Inputs -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Reference pricing for “Saved so far ($)”</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="price-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Input $/1M</label>
+                <input id="price-input" type="text" value="0.15" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="price-output" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Output $/1M</label>
+                <input id="price-output" type="text" value="0.60" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-elevated border border-border text-on-surface font-mono text-mono-xs tabular-nums focus:outline-none focus:border-border-strong focus:ring-0">
+              </div>
+            </div>
+          </div>
+
+          <!-- Enable Toggle Switch -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded-md bg-surface-elevated border border-border">
+            <span id="enable-toggle-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Enable provider for proxy &amp; auto-failover</span>
+            <button id="enable-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="enable-toggle-label" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-emerald p-0.5 transition-colors duration-state-change ease-state-change">
+              <span id="enable-toggle-thumb" class="inline-block h-4 w-4 translate-x-4 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </fieldset>
+
+      </form>
+
+      <!-- 3. Sticky Modal Footer -->
+      <footer class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md px-section py-gutter-lg border-t border-border bg-surface-card">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="modal-test-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-surface-elevated text-on-surface border border-border hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px] text-on-surface-muted" aria-hidden="true">network_ping</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Test Connection</span>
+          </button>
+          <span id="modal-test-status" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Not tested</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="provider-form" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-emerald/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Save Provider</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const slugInput = document.getElementById('provider-slug');
+      const liveRoute = document.getElementById('live-route-preview');
+      if (slugInput && liveRoute) {
+        slugInput.addEventListener('input', () => {
+          const val = slugInput.value.trim() || '{slug}';
+          liveRoute.textContent = `/proxy/${val}/v1`;
+        });
+      }
+
+      // API key reveal toggle
+      const keyInput = document.getElementById('api-key');
+      const toggleKeyBtn = document.getElementById('toggle-key-btn');
+      const toggleKeyIcon = document.getElementById('toggle-key-icon');
+      if (keyInput && toggleKeyBtn && toggleKeyIcon) {
+        toggleKeyBtn.addEventListener('click', () => {
+          const isPassword = keyInput.type === 'password';
+          keyInput.type = isPassword ? 'text' : 'password';
+          toggleKeyIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleKeyBtn.setAttribute('aria-label', isPassword ? 'Hide API key' : 'Reveal API key');
+        });
+      }
+
+      // Segmented radio cards + dynamic JSON template
+      const templates = {
+        api_poll: '{\n  "endpoint": "https://openrouter.ai/api/v1/auth/key",\n  "remaining_path": "data.limit_remaining",\n  "poll_interval_sec": 120\n}',
+        header_track: '{\n  "remaining_tokens_header": "x-ratelimit-remaining-tokens",\n  "reset_at_header": "x-ratelimit-reset-tokens",\n  "reset_schedule": "UTC 00:00"\n}',
+        usage_local: '{\n  "reset_schedule": "UTC 00:00",\n  "count_cached_tokens": false\n}'
+      };
+      const quotaJson = document.getElementById('quota-json');
+      const jsonBadge = document.getElementById('json-status-badge');
+
+      function validateJson() {
+        if (!quotaJson || !jsonBadge) return;
+        try {
+          JSON.parse(quotaJson.value);
+          jsonBadge.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle';
+          jsonBadge.innerHTML = '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Valid JSON</span>';
+        } catch (e) {
+          jsonBadge.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-rose-subtle text-on-rose-subtle';
+          jsonBadge.innerHTML = '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">error</span><span data-design-text-token="label-sm" class="font-label text-label-sm">Invalid JSON</span>';
+        }
+      }
+
+      if (quotaJson) {
+        quotaJson.addEventListener('input', validateJson);
+      }
+
+      document.querySelectorAll('.mode-card').forEach(card => {
+        const radio = card.querySelector('input[type="radio"]');
+        if (!radio) return;
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('.mode-card').forEach(c => {
+            const r = c.querySelector('input[type="radio"]');
+            const dot = c.querySelector('.mode-dot');
+            const title = c.querySelector('span.font-mono');
+            const desc = c.querySelector('span.font-label');
+            const active = r && r.checked;
+            if (active) {
+              c.className = 'mode-card cursor-pointer rounded-md p-gutter-md bg-emerald-subtle/40 border border-emerald flex flex-col gap-1 transition-colors duration-state-change ease-state-change';
+              if (dot) {
+                dot.className = 'mode-dot w-3.5 h-3.5 rounded-full border border-emerald bg-emerald flex items-center justify-center';
+                dot.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>';
+              }
+              if (title) title.className = 'font-mono text-mono-xs text-on-emerald-subtle';
+              if (desc) desc.className = 'font-label text-label-md text-on-surface';
+            } else {
+              c.className = 'mode-card cursor-pointer rounded-md p-gutter-md bg-surface-elevated border border-border hover:border-border-strong flex flex-col gap-1 transition-colors duration-state-change ease-state-change';
+              if (dot) {
+                dot.className = 'mode-dot w-3.5 h-3.5 rounded-full border border-border-strong flex items-center justify-center';
+                dot.innerHTML = '';
+              }
+              if (title) title.className = 'font-mono text-mono-xs text-on-surface';
+              if (desc) desc.className = 'font-label text-label-md text-on-surface-muted';
+            }
+          });
+          if (quotaJson && templates[radio.value]) {
+            quotaJson.value = templates[radio.value];
+            validateJson();
+          }
+        });
+      });
+
+      // Enable toggle
+      const enableToggle = document.getElementById('enable-toggle');
+      const enableThumb = document.getElementById('enable-toggle-thumb');
+      if (enableToggle && enableThumb) {
+        enableToggle.addEventListener('click', () => {
+          const checked = enableToggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          enableToggle.setAttribute('aria-checked', next ? 'true' : 'false');
+          enableToggle.className = next
+            ? 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-emerald p-0.5 transition-colors duration-state-change ease-state-change'
+            : 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-surface border border-border p-0.5 transition-colors duration-state-change ease-state-change';
+          enableThumb.className = next
+            ? 'inline-block h-4 w-4 translate-x-4 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change'
+            : 'inline-block h-3.5 w-3.5 translate-x-0 rounded-full bg-on-surface-muted transition-transform duration-state-change ease-state-change';
+        });
+      }
+
+      // Test Connection button
+      const testBtn = document.getElementById('modal-test-btn');
+      const testStatus = document.getElementById('modal-test-status');
+      if (testBtn && testStatus) {
+        testBtn.addEventListener('click', () => {
+          testStatus.textContent = 'Testing...';
+          testStatus.className = 'font-mono text-mono-xs text-on-surface-muted tabular-nums';
+          setTimeout(() => {
+            testStatus.textContent = '200 OK · 312ms';
+            testStatus.className = 'font-mono text-mono-xs text-on-emerald-subtle tabular-nums';
+          }, 400);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

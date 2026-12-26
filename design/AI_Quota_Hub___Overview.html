@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quota Hub — Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab8b8ac7503148dd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-card': '#111113',
+        'on-surface-card': '#FAFAFA',
+        'surface-elevated': '#18181B',
+        'on-surface-elevated': '#FAFAFA',
+        'on-surface-muted': '#A1A1AA',
+        'border': '#27272A',
+        'border-strong': '#3F3F46',
+        'primary': '#10B981',
+        'on-primary': '#09090B',
+        'emerald': '#10B981',
+        'on-emerald': '#09090B',
+        'emerald-subtle': '#0B241C',
+        'on-emerald-subtle': '#34D399',
+        'amber': '#F59E0B',
+        'on-amber': '#09090B',
+        'amber-subtle': '#261B0A',
+        'on-amber-subtle': '#FBBF24',
+        'rose': '#F43F5E',
+        'on-rose': '#09090B',
+        'rose-subtle': '#280E15',
+        'on-rose-subtle': '#FB7185',
+        'sky': '#38BDF8',
+        'on-sky': '#09090B',
+        'sky-subtle': '#0C212E',
+        'on-sky-subtle': '#38BDF8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'DEFAULT': '10px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'metric-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-emerald-subtle selection:text-on-emerald-subtle">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Desktop Left Navigation Sidebar (220px fixed) -->
+    <aside class="hidden lg:flex lg:w-[220px] lg:shrink-0 lg:flex-col lg:justify-between min-h-screen bg-surface-card border-r border-border p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="5" class="stroke-border-strong fill-surface-elevated" stroke-width="1.5"></rect>
+              <path d="M7.5 12H16.5M12 7.5V16.5" class="stroke-on-surface-muted" stroke-width="1.5" stroke-linecap="round"></path>
+              <circle cx="12" cy="12" r="2.5" class="fill-emerald"></circle>
+            </svg>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">AI Quota Hub</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">LOCAL :3000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="relative flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-surface-elevated text-on-surface border border-border transition-colors duration-state-change ease-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-emerald" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+            </span>
+          </a>
+
+          <a href="#providers" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated/60 transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Providers</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-surface-elevated border border-border text-on-surface-muted font-mono tabular-nums">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs">7</span>
+            </span>
+          </a>
+
+          <a href="#logs" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated/60 transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Logs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Pinned Unified Auto-Failover Utility Box -->
+      <div class="bg-surface-elevated border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-1.5">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Auto-failover active" class="inline-block w-2 h-2 rounded-full bg-emerald"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Auto-Failover</span>
+          </div>
+          <button id="copy-auto-btn" type="button" data-copy="http://localhost:3000/proxy/auto/v1" aria-label="Copy unified auto-failover endpoint" class="copy-trigger inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm copy-label">Copy</span>
+          </button>
+        </div>
+        <code data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface break-all tabular-nums">localhost:3000/proxy/auto/v1</code>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Brand Strip (< lg) -->
+    <div class="flex lg:hidden items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-card border-b border-border">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="2" y="2" width="20" height="20" rx="5" class="stroke-border-strong fill-surface-elevated" stroke-width="1.5"></rect>
+          <path d="M7.5 12H16.5M12 7.5V16.5" class="stroke-on-surface-muted" stroke-width="1.5" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="2.5" class="fill-emerald"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AI Quota Hub</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted tabular-nums">LOCAL :3000</span>
+      </div>
+      <button type="button" data-copy="http://localhost:3000/proxy/auto/v1" aria-label="Copy auto-failover endpoint" class="copy-trigger inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-sm bg-surface-elevated border border-border text-on-surface-muted hover:text-on-surface">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs copy-label">/proxy/auto/v1</span>
+      </button>
+    </div>
+
+    <!-- Main Observability Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-page-margin pb-24 lg:pb-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Overview</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Local proxy health &amp; daily provider quota</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-surface-card border border-border">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span id="refresh-status" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Updated just now</span>
+          </div>
+
+          <button id="refresh-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-surface-elevated text-on-surface border border-border hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Refresh</span>
+          </button>
+
+          <button id="add-provider-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-emerald/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">+ Add Provider</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary Strip (4 equal cards) -->
+      <section aria-label="Daily KPI Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- KPI 1: Requests Today -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Requests Today</h2>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_vert</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">142</p>
+            <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">139 ok · 3 failed</p>
+          </div>
+        </article>
+
+        <!-- KPI 2: Tokens Used -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Tokens Used</h2>
+            <span class="material-symbols-outlined text-[16px] text-sky" aria-hidden="true">data_usage</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">4.28M</p>
+            <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">3.14M in · 1.14M out</p>
+          </div>
+        </article>
+
+        <!-- KPI 3: Success Rate -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Success Rate</h2>
+            <span data-component-id="badge-status-emerald" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Healthy</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">97.9%</p>
+            <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">3 rate-limit retries</p>
+          </div>
+        </article>
+
+        <!-- KPI 4: Saved So Far -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Saved So Far</h2>
+            <span class="material-symbols-outlined text-[16px] text-emerald" aria-hidden="true">savings</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">$2.58</p>
+            <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">vs DeepSeek ref rate</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Usage & Error Trend Panel -->
+      <section aria-label="Token Usage and 429 Errors Trend" class="bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Token Usage &amp; 429 Errors</h2>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-sky" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Token Volume</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429 Spike</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Segmented Toggle (24h / 7d) -->
+          <div role="group" aria-label="Timeframe" class="inline-flex items-center self-start sm:self-auto p-0.5 rounded-md bg-surface-elevated border border-border">
+            <button type="button" data-range="24h" aria-pressed="true" class="range-toggle px-gutter-md py-1 rounded-sm bg-surface-card text-on-surface border border-border transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs">24h</span>
+            </button>
+            <button type="button" data-range="7d" aria-pressed="false" class="range-toggle px-gutter-md py-1 rounded-sm text-on-surface-muted hover:text-on-surface border border-transparent transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs">7d</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chart Canvas -->
+        <div class="relative w-full">
+          <div id="chart-tooltip" hidden class="pointer-events-none absolute z-20 px-gutter-md py-gutter-sm rounded-sm bg-surface-elevated border border-border-strong flex flex-col gap-0.5">
+            <span id="tt-time" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">14:00</span>
+            <span id="tt-tokens" data-design-text-token="metric-sm" class="font-metric text-metric-sm text-sky tabular-nums">412K tokens</span>
+            <span id="tt-errors" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-rose-subtle tabular-nums">0 × 429</span>
+          </div>
+          <svg id="trend-chart" viewBox="0 0 1120 220" class="w-full h-52 overflow-visible" role="img" aria-label="Token usage and 429 error spikes chart"></svg>
+        </div>
+      </section>
+
+      <!-- Providers Quota Grid (7 Seeded Providers) -->
+      <section aria-label="Providers Quota" class="flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Providers Quota</h2>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-gutter-sm py-0.5 rounded-full bg-surface-elevated border border-border text-on-surface-muted tabular-nums">7 configured</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hidden sm:inline">Auto-failover priority order</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- 1. 100milionseek (Healthy / Online) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">100milionseek</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">header_track</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">deepseek-chat</p>
+
+              <!-- Quota Progress -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">183.4M left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-emerald-subtle tabular-nums">91.7%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="9" aria-valuemin="0" aria-valuemax="100" aria-label="100milionseek quota usage">
+                  <div class="h-full rounded-full bg-emerald" style="width: 8.3%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Resets UTC 00:00</span>
+              </div>
+
+              <!-- 4-column mini metrics -->
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">2.1s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">89.7 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1/5</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••9a1f</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/100milionseek/v1" aria-label="Copy 100milionseek Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping 100milionseek" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-emerald-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 2. CoArena (Amber 70-90% threshold) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CoArena</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">usage_local</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">claude-3.7-sonnet</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">1.42M left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-amber-subtle tabular-nums">74.0% used</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="CoArena quota usage">
+                  <div class="h-full rounded-full bg-amber" style="width: 74%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Resets UTC 00:00</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1.4s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">72.4 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">2/5</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••4c8e</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/coarena/v1" aria-label="Copy CoArena Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping CoArena" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-emerald-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 3. OpenRouter (Healthy / Online) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">OpenRouter</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">api_poll</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">deepseek/deepseek-r1</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">$14.80 left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-emerald-subtle tabular-nums">38.2% used</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="OpenRouter quota usage">
+                  <div class="h-full rounded-full bg-emerald" style="width: 38.2%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">Resets Monthly</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1.8s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">64.3 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1/10</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••7d2b</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/openrouter/v1" aria-label="Copy OpenRouter Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping OpenRouter" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-emerald-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 4. Groq (Cooldown state — Amber border tint & countdown "Cooldown 42s") -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-amber/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Groq</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">header_track</span>
+                </div>
+                <span data-component-id="badge-status-amber" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-amber-subtle text-on-amber-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+                  <span id="cooldown-label" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Cooldown 42s</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">llama-3.3-70b-versatile</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">410K left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-amber-subtle tabular-nums">82.5% used</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100" aria-label="Groq quota usage">
+                  <div class="h-full rounded-full bg-amber" style="width: 82.5%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Resets 14m 18s</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0.4s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">284 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-rose-subtle tabular-nums">3</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0/5</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••3f10</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/groq/v1" aria-label="Copy Groq Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping Groq" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-amber-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 5. Google AI Studio (Healthy / Online) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Google AI Studio</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">usage_local</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">gemini-2.5-pro-exp</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">840K left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-emerald-subtle tabular-nums">44.0% used</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Google AI Studio quota usage">
+                  <div class="h-full rounded-full bg-emerald" style="width: 44%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Resets UTC 00:00</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1.2s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">96.2 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">0</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1/4</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••b621</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/google/v1" aria-label="Copy Google AI Studio Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping Google AI Studio" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-emerald-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 6. NVIDIA NIM (Rose >90% threshold) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NVIDIA NIM</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">api_poll</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-emerald-subtle text-on-emerald-subtle shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">meta/llama-3.1-405b</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">42 req left</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-rose-subtle tabular-nums">93.0% used</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="NVIDIA NIM quota usage">
+                  <div class="h-full rounded-full bg-rose" style="width: 93%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">Resets UTC 00:00</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">2.6s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">51.8 t/s</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-rose-subtle tabular-nums">1</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface tabular-nums">1/2</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted tabular-nums">••••e804</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy="http://localhost:3000/proxy/nvidia-nim/v1" aria-label="Copy NVIDIA NIM Proxy URL" class="copy-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-surface hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" aria-label="Test Ping NVIDIA NIM" class="ping-trigger inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface-muted border border-border hover:text-on-emerald-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">network_ping</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- 7. FreeAI (No API Key state — muted dashed border & inline "Add Key" button) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-dashed border-border-strong rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">FreeAI</h3>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-1.5 py-0.5 rounded-xs bg-surface-elevated border border-border text-on-surface-muted">usage_local</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-surface-elevated border border-border text-on-surface-muted shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-surface-muted" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No Key</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">qwen-2.5-coder-32b</p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">No quota data</span>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">—</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="FreeAI quota usage">
+                  <div class="h-full rounded-full bg-border-strong" style="width: 0%"></div>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">Add an API key to activate route</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-border">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TTFT</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface-muted tabular-nums">—</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Speed</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface-muted tabular-nums">—</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">429s</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface-muted tabular-nums">—</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Active</span>
+                  <span data-design-text-token="metric-sm" class="font-metric text-metric-sm text-on-surface-muted tabular-nums">0/0</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-muted">No key configured</span>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 px-gutter-sm py-1 rounded-sm bg-surface-elevated text-on-surface border border-border hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[14px] text-emerald" aria-hidden="true">key</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Key</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (< lg) -->
+    <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t border-border grid grid-cols-3">
+      <a href="#overview" class="flex flex-col items-center justify-center gap-0.5 py-gutter-sm text-emerald border-t-2 border-emerald">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Overview</span>
+      </a>
+      <a href="#providers" class="flex flex-col items-center justify-center gap-0.5 py-gutter-sm text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dns</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Providers (7)</span>
+      </a>
+      <a href="#logs" class="flex flex-col items-center justify-center gap-0.5 py-gutter-sm text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Logs</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const series24h = [
+        { label: '00:00', tokens: 120, errors: 0 },
+        { label: '02:00', tokens: 85, errors: 0 },
+        { label: '04:00', tokens: 64, errors: 0 },
+        { label: '06:00', tokens: 145, errors: 0 },
+        { label: '08:00', tokens: 310, errors: 0 },
+        { label: '10:00', tokens: 490, errors: 1 },
+        { label: '12:00', tokens: 620, errors: 0 },
+        { label: '14:00', tokens: 540, errors: 2 },
+        { label: '16:00', tokens: 710, errors: 0 },
+        { label: '18:00', tokens: 580, errors: 0 },
+        { label: '20:00', tokens: 410, errors: 0 },
+        { label: '22:00', tokens: 246, errors: 0 }
+      ];
+
+      const series7d = [
+        { label: 'Mon', tokens: 2840, errors: 1 },
+        { label: 'Tue', tokens: 3420, errors: 0 },
+        { label: 'Wed', tokens: 4110, errors: 4 },
+        { label: 'Thu', tokens: 3890, errors: 1 },
+        { label: 'Fri', tokens: 4650, errors: 2 },
+        { label: 'Sat', tokens: 3120, errors: 0 },
+        { label: 'Sun', tokens: 4280, errors: 3 }
+      ];
+
+      const svg = document.getElementById('trend-chart');
+      const tooltip = document.getElementById('chart-tooltip');
+      const ttTime = document.getElementById('tt-time');
+      const ttTokens = document.getElementById('tt-tokens');
+      const ttErrors = document.getElementById('tt-errors');
+
+      function renderChart(range) {
+        const data = range === '7d' ? series7d : series24h;
+        const unit = range === '7d' ? 'K' : 'K';
+        const maxVal = Math.max(...data.map(d => d.tokens)) * 1.15;
+        const W = 1120;
+        const H = 220;
+        const padL = 48;
+        const padR = 16;
+        const padT = 16;
+        const padB = 30;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        let html = '';
+
+        // Horizontal dashed gridlines (#27272A)
+        const steps = 4;
+        for (let i = 0; i <= steps; i++) {
+          const y = padT + (plotH * i) / steps;
+          const val = Math.round(maxVal * (1 - i / steps));
+          const label = val >= 1000 ? (val / 1000).toFixed(1) + 'M' : val + unit;
+          html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#27272A" stroke-width="1" stroke-dasharray="4 4" />`;
+          html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">${label}</text>`;
+        }
+
+        const slotW = plotW / data.length;
+        const barW = Math.min(38, slotW * 0.56);
+
+        data.forEach((d, idx) => {
+          const cx = padL + slotW * idx + slotW / 2;
+          const barH = Math.max(4, (d.tokens / maxVal) * plotH);
+          const x = cx - barW / 2;
+          const y = padT + plotH - barH;
+
+          // Sky Blue (#38BDF8) bar
+          html += `<rect data-idx="${idx}" class="chart-bar cursor-pointer" x="${x}" y="${y}" width="${barW}" height="${barH}" rx="3" fill="#38BDF8" fill-opacity="0.82" />`;
+
+          // Rose (#F43F5E) 429 marker
+          if (d.errors > 0) {
+            const my = Math.max(padT + 8, y - 10);
+            html += `<circle cx="${cx}" cy="${my}" r="5" fill="#F43F5E" stroke="#111113" stroke-width="2" />`;
+            html += `<text x="${cx}" y="${my - 9}" text-anchor="middle" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">${d.errors}×429</text>`;
+          }
+
+          // X-axis label
+          html += `<text x="${cx}" y="${H - 6}" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">${d.label}</text>`;
+        });
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll('.chart-bar').forEach(bar => {
+          bar.addEventListener('mouseenter', (e) => {
+            const idx = Number(bar.getAttribute('data-idx'));
+            const item = data[idx];
+            bar.setAttribute('fill-opacity', '1');
+            ttTime.textContent = item.label;
+            ttTokens.textContent = item.tokens >= 1000
+              ? (item.tokens / 1000).toFixed(2) + 'M tokens'
+              : item.tokens + 'K tokens';
+            ttErrors.textContent = `${item.errors} × 429`;
+            tooltip.hidden = false;
+
+            const rect = svg.getBoundingClientRect();
+            const barRect = bar.getBoundingClientRect();
+            const left = Math.min(rect.width - 140, Math.max(8, barRect.left - rect.left - 30));
+            const top = Math.max(0, barRect.top - rect.top - 58);
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = top + 'px';
+          });
+          bar.addEventListener('mouseleave', () => {
+            bar.setAttribute('fill-opacity', '0.82');
+            tooltip.hidden = true;
+          });
+        });
+      }
+
+      renderChart('24h');
+
+      // 24h / 7d toggle
+      document.querySelectorAll('.range-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const range = btn.getAttribute('data-range');
+          document.querySelectorAll('.range-toggle').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'range-toggle px-gutter-md py-1 rounded-sm bg-surface-card text-on-surface border border-border transition-colors duration-state-change ease-state-change'
+              : 'range-toggle px-gutter-md py-1 rounded-sm text-on-surface-muted hover:text-on-surface border border-transparent transition-colors duration-state-change ease-state-change';
+          });
+          renderChart(range);
+        });
+      });
+
+      // 1-click Copy buttons
+      document.querySelectorAll('.copy-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          if (navigator.clipboard && text) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const label = btn.querySelector('.copy-label');
+          if (label) {
+            const prev = label.textContent;
+            label.textContent = 'Copied';
+            setTimeout(() => { label.textContent = prev; }, 1200);
+          } else {
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.textContent = 'check';
+              icon.classList.add('text-emerald');
+              setTimeout(() => {
+                icon.textContent = 'content_copy';
+                icon.classList.remove('text-emerald');
+              }, 1200);
+            }
+          }
+        });
+      });
+
+      // Refresh feedback
+      const refreshBtn = document.getElementById('refresh-btn');
+      const refreshStatus = document.getElementById('refresh-status');
+      if (refreshBtn && refreshStatus) {
+        refreshBtn.addEventListener('click', () => {
+          refreshStatus.textContent = 'Syncing...';
+          setTimeout(() => {
+            refreshStatus.textContent = 'Updated just now';
+          }, 450);
+        });
+      }
+
+      // Ping feedback
+      document.querySelectorAll('.ping-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (!icon) return;
+          icon.textContent = 'check_circle';
+          icon.classList.add('text-emerald');
+          setTimeout(() => {
+            icon.textContent = 'network_ping';
+            icon.classList.remove('text-emerald');
+          }, 1200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

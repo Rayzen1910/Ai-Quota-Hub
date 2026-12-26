@@ -1,0 +1,6 @@
+{
+  "name": "AI Quota Hub",
+  "description": "Local OpenAI-compatible AI proxy gateway, 3-mode quota monitor, and priority auto-failover dashboard for multi-provider LLM workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
